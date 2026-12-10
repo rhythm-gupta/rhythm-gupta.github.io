@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  How to learn when you're starting from scratch - Product Management Gyaan
+blurb: "Most blogs only talk about higher level management theories, and not about what to work on everyday."
 ---
 ![Credits: eduadvisor.my](/images/pmlearningpost.jpeg)
 

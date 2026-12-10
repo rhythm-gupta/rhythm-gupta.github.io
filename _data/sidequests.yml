@@ -1,0 +1,11 @@
+# Sidequests log. Add new quests at the BOTTOM; numbering and the tally are automatic.
+#   name:   what it's called
+#   blurb:  one line on what it is and why it exists
+#   status: shipped | in progress | abandoned
+#   url:    optional link
+#   date:   optional, e.g. "Dec 2026"
+- name: This website
+  blurb: Rebuilt as a lab notebook, by whispering.
+  status: shipped
+  url: https://github.com/rhythm-gupta/rhythm-gupta.github.io
+  date: Dec 2026

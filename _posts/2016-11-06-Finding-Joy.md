@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Absolute Joy
+blurb: "The Joy of producing stuff far exceeds the joy of everything else."
 ---
 
 The Joy of producing stuff far exceeds the joy of everything else.

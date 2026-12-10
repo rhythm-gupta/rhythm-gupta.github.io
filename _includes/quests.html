@@ -1,0 +1,17 @@
+{%- comment -%} Renders the sidequest log, newest first. Pass limit=N to cap. {%- endcomment -%}
+{%- assign total = site.data.sidequests | size -%}
+{%- assign quests = site.data.sidequests | reverse -%}
+{%- for q in quests limit: include.limit -%}
+{%- assign n = total | minus: forloop.index0 -%}
+<div class="quest">
+  <div class="n">No. {{ n | prepend: "00" | slice: -3, 3 }}</div>
+  <div><b>{% if q.url %}<a href="{{ q.url }}"{% unless q.url contains site.url or q.url[0] == "/" %} target="_blank" rel="noopener"{% endunless %}>{{ q.name }}</a>{% else %}{{ q.name }}{% endif %}</b><span>{{ q.blurb }}{% if q.date %} · {{ q.date }}{% endif %}</span></div>
+  <div class="st st-{{ q.status | slugify }}">{{ q.status }}</div>
+</div>
+{%- endfor -%}
+{%- assign next = total | plus: 1 -%}
+<div class="quest empty">
+  <div class="n">No. {{ next | prepend: "00" | slice: -3, 3 }}</div>
+  <div><b>Next quest goes here</b><span>Currently being whispered.</span></div>
+  <div class="st">Unclaimed</div>
+</div>

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: I finally surfed in 2026
+blurb: "Surfing looks cool from the shore. In reality, it's mostly the ocean humbling you again and again."
 ---
 
 ![Surfing in Weligama, Sri Lanka](/images/surfing-weligama-2026.jpg)

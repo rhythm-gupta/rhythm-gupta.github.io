@@ -4,16 +4,15 @@ title: Book Notes
 permalink: /book-notes/
 ---
 
+{% include shelf.html %}
 
-<div class="posts">
+<div class="shelf-list">
   {% for post in site.posts %}
-
     {% if post.categories contains "booknotes" %}
-    <article class="post">
-    {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-    <span class="post-meta">{{ post.date | date: date_format }}</span>
-      <h2><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h2>
-    </article>
+      <div class="entry">
+        <time>{{ post.date | date: "%b %Y" }}</time>
+        <div><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></div>
+      </div>
     {% endif %}
   {% endfor %}
 </div>

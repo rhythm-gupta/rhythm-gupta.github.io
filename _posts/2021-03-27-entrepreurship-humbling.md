@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  Entrepreneurship is a humbling experience!
+blurb: "Being showered with incessant praise can get to your head and you start thinking that you'll succeed in whatever you do."
 ---
 
 When I was in my first year of college at IITD, I was extremely proud of myself for getting AIR 27 in IIT-JEE.

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Update Your Priors
+blurb: "The smartest people I know never say \"this is how it is.\""
 ---
 
 The smartest people I know never say "this is how it is."

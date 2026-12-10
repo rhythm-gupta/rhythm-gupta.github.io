@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Defining a New Legacy - Ameyaa Saahasarthi and the Virtue of Courage
+blurb: "Apoorva and I were blessed with a beautiful little baby girl last month."
 ---
 
 Apoorva and I were blessed with a beautiful little baby girl last month. For all 31 years of my existence, I believed I understood the full breadth of human emotion, but holding her for the first time proved me wonderfully wrong. As a man, I never imagined that I had so many emotions residing within me.

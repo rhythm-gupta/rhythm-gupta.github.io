@@ -18,7 +18,7 @@ This is a Jekyll-based personal blog/portfolio website hosted on GitHub Pages. T
 ### Core Jekyll Structure
 - `_config.yml`: Main Jekyll configuration with site metadata, social links, and build settings
 - `_layouts/`: HTML templates for different page types
-  - `default.html`: Base template with header navigation (Bucket List, Blog, Work)
+  - `default.html`: Base template with header navigation and the light/dark toggle
   - `page.html`: Template for static pages
   - `post.html`: Template for blog posts
 - `_includes/`: Reusable HTML components (analytics, meta tags, social icons, etc.)
@@ -30,10 +30,10 @@ This is a Jekyll-based personal blog/portfolio website hosted on GitHub Pages. T
 - `_site/`: Generated static site (excluded from version control)
 
 ### Content Structure
-- **Main Pages:** Bucket List, Blog, Work (defined in navigation)
+- **Main Pages:** Blog, Work, Sidequests, Book notes, Bucket List, Quotes (defined in navigation)
 - **Blog Posts:** Personal reflections, product management insights, book reviews
 - **Book Notes:** Separate collection under `booknotes/` directory
-- **Styling:** Custom color scheme with warm tones (beige background: #FFFBEC, brown text: #5B553A)
+- **Styling:** Notebook design, see Theme Customization
 
 ### Development Workflow
 The site uses Jekyll Now's "fork-first" workflow designed for GitHub.com editing, but local development is supported.
@@ -69,21 +69,26 @@ jekyll serve
 
 ## Theme Customization
 
+The site uses a custom "lab notebook" design (Dec 2026): serif text in a narrow main column with monospace margin notes. All styling lives in `style.scss`; `_sass/_variables.scss`, `_highlights.scss` and `_svg-icons.scss` are no longer imported.
+
 ### Color Scheme
-The site uses a custom warm color palette defined in `_sass/_variables.scss`:
-- Background: `#FFFBEC` (warm white/beige)
-- Primary text: `#5B553A` (dark brown)
-- Links: `#4183C4` (GitHub blue)
-- Gray scale: `#666`, `#eee`, `#000`
+"Field notes" palette, defined as CSS custom properties (`--paper`, `--ink`, `--soft`, `--rule`, `--accent`) at the top of `style.scss`:
+- Dark: paper `#131812`, ink `#dfe6d2`, accent `#8fd08a`
+- Light: paper `#f2f1e3`, ink `#232c1e`, accent `#2c6a3a`
+- Mode follows the system; dark when the system states no preference. The header button overrides it (`html[data-mode]`, stored in `localStorage`).
+- Never hard-code colours or inline styles in pages; use the variables so both modes work.
 
 ### Navigation
-Main navigation is hardcoded in `_layouts/default.html` with three primary sections:
-- Bucket List (`/bucket-list`)
-- Blog (`/blog`) 
-- Work (`/work`)
+Hardcoded in `_layouts/default.html`: Writing (`/blog`), Work, Sidequests, Book notes (`/book-notes`), Bucket list, Quotes.
 
-### Responsive Design
-Uses a mobile-first approach with breakpoint at 640px defined in `_variables.scss`.
+### Layout building blocks
+- `.row` = main column (`.main`) + margin notes (`<aside class="side">`); stacks below 820px.
+- `.entry` post rows, `.quest` sidequest rows, `.board` bucket list tiles, `.shelf` book spines, `.prose` for Markdown content.
+
+### Data-driven sections
+- `_data/sidequests.yml`: the Sidequests log. Append new quests at the bottom; numbering and tallies are automatic (`_includes/quests.html`).
+- `_data/bucket_list.yml`: bucket list items; set `done: true` (and optional `url:`) to tick one off. Counts on the home page and `/bucket-list/` are computed.
+- Post front matter `blurb:` is the one-line excerpt shown on the home page and `/blog/`.
 
 ## Content Guidelines
 
@@ -114,5 +119,5 @@ Uses a mobile-first approach with breakpoint at 640px defined in `_variables.scs
 ## File Exclusions
 The following files are excluded from the generated site:
 - Gemfile, Gemfile.lock
-- LICENSE, README.md
+- LICENSE, README.md, CLAUDE.md
 - CNAME (used for GitHub Pages domain configuration)

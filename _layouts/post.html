@@ -2,50 +2,38 @@
 layout: default
 ---
 
-<article class="post">
-  <h1>{{ page.title }}</h1>
-
-  {% assign words = content | number_of_words %}
-  {% assign minutes = words | divided_by: 200 %}
-  {% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
-  <div class="post-meta">
-    {{ page.date | date: "%B %e, %Y" }} &middot; {{ minutes }} min read
-  </div>
+{% assign words = content | number_of_words %}
+{% assign minutes = words | divided_by: 200 %}
+{% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
+<article class="row post">
+  <div class="main">
+    <div class="kicker">{{ page.date | date: "%B %e, %Y" }} &middot; {{ minutes }} min read</div>
+    <h1>{{ page.title }}</h1>
 
 {% if page.categories contains "booknotes" %}
-<b>Note</b>: Whenever I read any book, I take notes to make sure I don't miss or forget its key learnings. These notes are a way for me to come back and read them to refresh them in my mind. I hope you find it useful as well
+    <p class="note"><b>Note</b>: Whenever I read any book, I take notes to make sure I don't miss or forget its key learnings. These notes are a way for me to come back and read them to refresh them in my mind. I hope you find it useful as well</p>
 {% endif %}
-  <div class="entry">
-    {{ content }}
-  </div>
-
-  <div class="share-links">
-    Share:
-    <a href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ site.url }}{{ page.url | uri_escape }}" target="_blank" rel="noopener">Twitter</a>
-    &middot;
-    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ site.url }}{{ page.url | uri_escape }}" target="_blank" rel="noopener">LinkedIn</a>
-  </div>
-
-  <div class="subscription-section">
-    <div class="subscription-title">Enjoyed this post?</div>
-    <div class="subscription-description">
-      Get new posts directly in your inbox.
+    <div class="prose">
+      {{ content }}
     </div>
-    <a href="https://rhythm.substack.com" class="subscription-button" target="_blank">Subscribe on Substack</a>
-  </div>
 
-  {% include disqus.html %}
+    <div class="subscribe">
+      <div class="subscribe-title">Enjoyed this post?</div>
+      <p>Get new posts directly in your inbox.</p>
+      <a href="https://rhythm.substack.com" class="button" target="_blank" rel="noopener">Subscribe on Substack</a>
+    </div>
+
+    {% include disqus.html %}
 {% if page.categories contains "booknotes" %}
-
-  {% include subscribe_mc.html %}
+    {% include subscribe_mc.html %}
 {% endif %}
 
-  <div class="post-footer-links">
-    <a href="/blog">&larr; Back to Blog</a>
+    <p class="post-end">
+      {% if page.categories contains "booknotes" %}<a href="/book-notes">&larr; Back to Book notes</a>{% else %}<a href="/blog">&larr; Back to Blog</a>{% endif %}
+    </p>
+    <p class="post-end">Follow me on <a target="_blank" rel="noopener" href="https://twitter.com/iRhythmGupta">Twitter</a>, <a target="_blank" rel="noopener" href="https://linkedin.com/in/rhythmgupta">LinkedIn</a>, or <a target="_blank" rel="noopener" href="https://rhythm.substack.com">Substack</a>.</p>
   </div>
-
-  <div class="post-footer-socials">
-    Follow me on <a target="_blank" href="https://twitter.com/iRhythmGupta">Twitter</a>, <a target="_blank" href="https://linkedin.com/in/rhythmgupta">LinkedIn</a>, or <a target="_blank" href="https://rhythm.substack.com">Substack</a>.
-  </div>
-
+  <aside class="side sticky">
+    <p><b>Share.</b> <a href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ site.url }}{{ page.url | uri_escape }}" target="_blank" rel="noopener">Twitter</a> · <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ site.url }}{{ page.url | uri_escape }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </aside>
 </article>

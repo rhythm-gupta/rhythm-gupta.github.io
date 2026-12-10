@@ -1,6 +1,7 @@
 ---
 layout: post
 title: What do you stand for?
+blurb: "Everyone has a lens with which they see the world, and that lens defines what they see you as."
 ---
 
 A lot of people/leaders complain that their friends/teams don’t understand them. They feel that their actions are misinterpreted routinely and this is not what they meant.

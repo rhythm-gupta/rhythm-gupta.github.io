@@ -1,0 +1,10 @@
+<div class="shelf">
+{%- assign heights = "190,150,200,210,170,180,160" | split: "," -%}
+{%- assign tints = "10,0,4,14,22,0,28" | split: "," -%}
+{%- assign i = 0 -%}
+{%- for post in site.posts reversed -%}{%- if post.categories contains "booknotes" -%}
+{%- assign k = i | modulo: 7 -%}
+  <a style="--h:{{ heights[k] }}px;--t:{{ tints[k] }}%" href="{{ post.url }}" title="{{ post.title | strip | escape }}">{{ post.title | split: "- " | first | strip }}</a>
+{%- assign i = i | plus: 1 -%}
+{%- endif -%}{%- endfor -%}
+</div>

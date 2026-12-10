@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Editor vs Writer
+blurb: "As an effective leader, your role isn't to write more content — it's to edit better."
 ---
 
 Jack Dorsey has this powerful metaphor called "Editor vs Writer". He says that, as an effective leader, your role isn't to write more content—it's to edit better.

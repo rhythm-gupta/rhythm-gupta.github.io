@@ -1,6 +1,7 @@
 ---
 layout: post
 title: AI Reinforcement Loops - The New Moat
+blurb: "Every technological era creates new forms of competitive advantage."
 image: ai-reinforcement-loops.png
 ---
 

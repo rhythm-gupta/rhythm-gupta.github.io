@@ -1,47 +1,55 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
+    <title>{% if page.title and page.title != "Home" %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
 
     {% include meta.html %}
-
-    <!--[if lt IE 9]>
-      <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
+    <meta name="color-scheme" content="dark light">
+    <script>try{var m=localStorage.getItem("mode");if(m)document.documentElement.setAttribute("data-mode",m)}catch(e){}</script>
 
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
-    {% seo %}
+    {% seo title=false %}
   </head>
 
   <body>
-    <div class="wrapper-masthead">
-      <div class="container">
-        <header class="masthead clearfix">
-          <div class="site-info">
-            <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-          </div>
+    <div class="page">
+      <header class="masthead">
+        <a class="name" href="{{ site.baseurl }}/">{{ site.name }}</a>
+        <nav>
+          <a href="{{ site.baseurl }}/blog" {% if page.permalink == '/blog/' or page.layout == 'post' and page.categories.size == 0 %}class="on"{% endif %}>Writing</a>
+          <a href="{{ site.baseurl }}/work" {% if page.permalink == '/work/' %}class="on"{% endif %}>Work</a>
+          <a href="{{ site.baseurl }}/sidequests" {% if page.permalink == '/sidequests/' %}class="on"{% endif %}>Sidequests</a>
+          <a href="{{ site.baseurl }}/book-notes" {% if page.permalink == '/book-notes/' or page.categories contains 'booknotes' %}class="on"{% endif %}>Book notes</a>
+          <a href="{{ site.baseurl }}/bucket-list" {% if page.permalink == '/bucket-list/' %}class="on"{% endif %}>Bucket list</a>
+          <a href="{{ site.baseurl }}/quotes" {% if page.permalink == '/quotes/' %}class="on"{% endif %}>Quotes</a>
+          <button id="mode" type="button" aria-label="Switch between light and dark" title="Switch between light and dark">◐</button>
+        </nav>
+      </header>
 
-          <nav>
-            <a href="{{ site.baseurl }}/quotes" {% if page.permalink == '/quotes/' %}class="nav-active"{% endif %}>Quotes</a>
-            <a href="{{ site.baseurl }}/bucket-list" {% if page.permalink == '/bucket-list/' %}class="nav-active"{% endif %}>Bucket List</a>
-            <a href="{{ site.baseurl }}/blog" {% if page.permalink == '/blog/' or page.layout == 'post' %}class="nav-active"{% endif %}>Blog</a>
-            <a href="{{ site.baseurl }}/work" {% if page.permalink == '/work/' %}class="nav-active"{% endif %}>Work</a>
-          </nav>
-        </header>
+      <div id="main" role="main">
+        {{ content }}
       </div>
-    </div>
 
-    <div id="main" role="main" class="container">
-      {{ content }}
-    </div>
-
-    <div class="wrapper-footer">
-      <footer class="footer container">
-        <p class="footer-text">&copy; {{ site.time | date: '%Y' }} Rhythm Gupta</p>
+      <footer class="footer">
+        <span>&copy; {{ site.time | date: '%Y' }} Rhythm Gupta</span>
+        <span><a target="_blank" rel="noopener" href="https://twitter.com/iRhythmGupta">Twitter</a> · <a target="_blank" rel="noopener" href="https://linkedin.com/in/rhythmgupta">LinkedIn</a> · <a target="_blank" rel="noopener" href="https://rhythm.substack.com">Substack</a> · <a href="{{ site.baseurl }}/feed.xml">RSS</a></span>
       </footer>
     </div>
 
+    <script>
+      (function(){
+        var h=document.documentElement,b=document.getElementById("mode");
+        function sys(){return window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}
+        b.onclick=function(){
+          var next=(h.getAttribute("data-mode")||sys())==="dark"?"light":"dark";
+          try{
+            if(next===sys()){h.removeAttribute("data-mode");localStorage.removeItem("mode")}
+            else{h.setAttribute("data-mode",next);localStorage.setItem("mode",next)}
+          }catch(e){h.setAttribute("data-mode",next)}
+        };
+      })();
+    </script>
     {% if jekyll.environment == 'production' %}
     {% include analytics.html %}
     {% endif %}

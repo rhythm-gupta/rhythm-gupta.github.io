@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Why everyone should know how it feels like winning!
+blurb: "Winning is a habit."
 ---
 
 Winning is a habit.

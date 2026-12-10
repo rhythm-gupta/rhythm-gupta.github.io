@@ -3,39 +3,77 @@ layout: default
 title: Home
 ---
 
-<div style="display: flex; align-items: center; justify-content: center; min-height: 60vh; gap: 3rem; flex-wrap: wrap;">
-  <div style="flex: 2; min-width: 300px;">
-    <h1 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 1.5rem;">Hi, I'm Rhythm Gupta!</h1>
-    <p style="font-size: 1.25rem; color: #555; line-height: 1.7;">I'm an engineer, entrepreneur, and perpetual optimist about technology's power to solve real-world problems. </p>
-
-    <p style="font-size: 1.25rem; color: #555; line-height: 1.7;">I have over a decade of experience in building and scaling startups — most recently founded <b>EasyEat</b> (raised $7M, 1M users, $115M in annual transactions). Read more about my <a href="/work">work</a>.</p>
-    <p style="font-size: 1.25rem; color: #555; line-height: 1.7;">I currently live in Gurgaon, India and previously studied Computer Science at IIT-Delhi.</p>
-
-    <p class="social-links">
-      <a target="_blank" href="https://twitter.com/iRhythmGupta">Twitter</a>
-      <a target="_blank" href="https://linkedin.com/in/rhythmgupta">LinkedIn</a>
-      <a target="_blank" href="https://rhythm.substack.com">Substack</a>
+<div class="row hero">
+  <div class="main">
+    <h1>Hi, I'm Rhythm Gupta — engineer, entrepreneur, and <em>perpetual optimist</em>.</h1>
+    <p>I believe in technology's power to solve real-world problems, and I have over a decade of experience in building and scaling startups — most recently founded <b>EasyEat</b>.<sup>1</sup> Read more about my <a href="/work">work</a>.</p>
+    <p>I currently live in Gurgaon, India and previously studied Computer Science at IIT-Delhi.<sup>2</sup></p>
+    <p class="mono-links">
+      <a target="_blank" rel="noopener" href="https://twitter.com/iRhythmGupta">Twitter</a> ·
+      <a target="_blank" rel="noopener" href="https://linkedin.com/in/rhythmgupta">LinkedIn</a> ·
+      <a target="_blank" rel="noopener" href="https://rhythm.substack.com">Substack</a>
     </p>
   </div>
-  <div style="flex: 1; min-width: 200px; display: flex; justify-content: center;">
-    <img src="/images/profile.jpg" alt="Profile photo" style="width: 220px; height: 220px; object-fit: cover; border-radius: 50%; box-shadow: 0 2px 12px rgba(0,0,0,0.08);" />
-  </div>
+  <aside class="side">
+    <img class="portrait" src="/images/profile.jpg" alt="Profile photo" />
+    <p><sup>1</sup> <b>EasyEat, 2020–2024.</b> Raised $7M · 1M users · $115M in annual transactions · 1,500 restaurant partners in Malaysia &amp; Indonesia.</p>
+    <p><sup>2</sup> <b>AIR 27, IIT-JEE 2011.</b> Loves reading about Math, Physics, CS, Philosophy, Economics (in that order).</p>
+  </aside>
 </div>
 
-<div class="latest-writing">
-  <h2>Latest Writing</h2>
-  {% assign count = 0 %}
-  {% for post in site.posts %}
-    {% if post.categories contains "booknotes" %}
-    {% else %}
-      {% if count < 3 %}
-        <div class="latest-writing-row">
-          <span class="blog-list-date">{{ post.date | date: "%b %Y" }}</span>
-          <span class="blog-list-title"><a href="{{ post.url }}">{{ post.title }}</a></span>
+<div class="row">
+  <div class="main">
+    <h2 class="sec">§1 &nbsp;Latest writing</h2>
+    {% assign count = 0 %}{% assign total = 0 %}
+    {% for post in site.posts %}
+      {% unless post.categories contains "booknotes" %}
+        {% assign total = total | plus: 1 %}
+        {% if count < 4 %}
+        <div class="entry">
+          <time>{{ post.date | date: "%b %Y" }}</time>
+          <div><a href="{{ post.url }}">{{ post.title }}</a>{% if post.blurb %}<span>{{ post.blurb }}</span>{% endif %}</div>
         </div>
         {% assign count = count | plus: 1 %}
-      {% endif %}
-    {% endif %}
-  {% endfor %}
-  <p style="margin-top: 1em;"><a href="/blog">View all posts &rarr;</a></p>
+        {% endif %}
+      {% endunless %}
+    {% endfor %}
+    <a class="more" href="/blog">All {{ total }} posts &rarr;</a>
+  </div>
+  <aside class="side">
+    {% assign done = site.data.bucket_list | where: "done", true %}
+    <p><b>Bucket list — {{ done | size }} of {{ site.data.bucket_list | size }}.</b>
+      <span class="tally">{% for b in site.data.bucket_list %}<i{% if b.done %} class="d"{% endif %} title="{{ b.item | escape }}"></i>{% endfor %}</span>
+      <a href="/bucket-list">See the list &rarr;</a></p>
+    <p><b>Operating principle.</b> Be 1% better every day.</p>
+  </aside>
 </div>
+
+<div class="row">
+  <div class="main">
+    <h2 class="sec">§2 &nbsp;Sidequests</h2>
+    <p class="whisper">Writing down ideas and shipping them has become so easy that whatever ideas we had can actually become realities — if you just <em>whisper to the AI Gods</em>.</p>
+    {% include quests.html limit=3 %}
+    <a class="more" href="/sidequests">The full log &rarr;</a>
+  </div>
+  <aside class="side">
+    {% assign shipped = site.data.sidequests | where: "status", "shipped" %}
+    {% assign wip = site.data.sidequests | where: "status", "in progress" %}
+    <p><b>Tally.</b> {{ shipped | size }} shipped · {{ wip | size }} in progress.</p>
+  </aside>
+</div>
+
+<div class="row">
+  <div class="main">
+    <h2 class="sec">§3 &nbsp;Book notes</h2>
+    {% include shelf.html %}
+  </div>
+  <aside class="side">
+    <p><b>Notes in the margin.</b> Whenever I read any book, I take notes to make sure I don't miss or forget its key learnings. <a href="/book-notes">All book notes &rarr;</a></p>
+  </aside>
+</div>
+
+<blockquote class="closing">
+  <div class="hi" lang="hi">कम खाओ, ग़म खाओ, नम जाओ</div>
+  <div class="en">"Eat less, endure hardship, stay humble."</div>
+  <cite>— Plastered across my school walls · <a href="/quotes">more quotes</a></cite>
+</blockquote>

@@ -1,6 +1,7 @@
 ---
 layout: post
 title:  The Most Powerful Law in the World
+blurb: "My grandmother only had a limited number of stories, but I loved hearing them from her repeatedly."
 ---
 
 When I was a child, I used to go to my grandmother's (nani) house every summer for two months. I loved going there -  firstly, because I could play there all day long, and secondly, because my grandmother used to tell us stories every night before we went to bed.
