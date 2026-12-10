@@ -48,6 +48,7 @@ title: Home
   </aside>
 </div>
 
+{% if site.show_sidequests %}
 <div class="row">
   <div class="main">
     <h2 class="sec">§2 &nbsp;Sidequests</h2>
@@ -61,10 +62,11 @@ title: Home
     <p><b>Tally.</b> {{ shipped | size }} shipped · {{ wip | size }} in progress.</p>
   </aside>
 </div>
+{% endif %}
 
 <div class="row">
   <div class="main">
-    <h2 class="sec">§3 &nbsp;Book notes</h2>
+    <h2 class="sec">§{% if site.show_sidequests %}3{% else %}2{% endif %} &nbsp;Book notes</h2>
     {% include shelf.html %}
   </div>
   <aside class="side">

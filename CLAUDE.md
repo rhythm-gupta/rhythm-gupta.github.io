@@ -86,6 +86,7 @@ Hardcoded in `_layouts/default.html`: Writing (`/blog`), Work, Sidequests, Book 
 - `.entry` post rows, `.quest` sidequest rows, `.board` bucket list tiles, `.shelf` book spines, `.prose` for Markdown content.
 
 ### Data-driven sections
+- Sidequests are currently HIDDEN. To show them, set `show_sidequests: true` in `_config.yml` and remove `published: false` from `sidequests.md`.
 - `_data/sidequests.yml`: the Sidequests log. Append new quests at the bottom; numbering and tallies are automatic (`_includes/quests.html`).
 - `_data/bucket_list.yml`: bucket list items; set `done: true` (and optional `url:`) to tick one off. Counts on the home page and `/bucket-list/` are computed.
 - Post front matter `blurb:` is the one-line excerpt shown on the home page and `/blog/`.

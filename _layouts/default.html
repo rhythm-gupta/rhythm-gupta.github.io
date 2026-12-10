@@ -19,7 +19,7 @@
         <nav>
           <a href="{{ site.baseurl }}/blog" {% if page.permalink == '/blog/' or page.layout == 'post' and page.categories.size == 0 %}class="on"{% endif %}>Writing</a>
           <a href="{{ site.baseurl }}/work" {% if page.permalink == '/work/' %}class="on"{% endif %}>Work</a>
-          <a href="{{ site.baseurl }}/sidequests" {% if page.permalink == '/sidequests/' %}class="on"{% endif %}>Sidequests</a>
+          {% if site.show_sidequests %}<a href="{{ site.baseurl }}/sidequests" {% if page.permalink == '/sidequests/' %}class="on"{% endif %}>Sidequests</a>{% endif %}
           <a href="{{ site.baseurl }}/book-notes" {% if page.permalink == '/book-notes/' or page.categories contains 'booknotes' %}class="on"{% endif %}>Book notes</a>
           <a href="{{ site.baseurl }}/bucket-list" {% if page.permalink == '/bucket-list/' %}class="on"{% endif %}>Bucket list</a>
           <a href="{{ site.baseurl }}/quotes" {% if page.permalink == '/quotes/' %}class="on"{% endif %}>Quotes</a>

@@ -85,3 +85,6 @@ exclude:
   - README.md
   - CNAME
   - CLAUDE.md
+
+# Sidequests section. To show it: set this to true AND remove `published: false` from sidequests.md
+show_sidequests: false
