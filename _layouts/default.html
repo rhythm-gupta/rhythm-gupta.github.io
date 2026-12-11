@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="dark light">
     <script>try{var m=localStorage.getItem("mode");if(m)document.documentElement.setAttribute("data-mode",m)}catch(e){}</script>
 
-    <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
+    <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css?v={{ site.time | date: "%s" }}" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
     {% seo title=false %}
   </head>
