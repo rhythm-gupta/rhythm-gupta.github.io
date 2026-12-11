@@ -11,7 +11,7 @@ permalink: /book-notes/
     {% if post.categories contains "booknotes" %}
       <div class="entry">
         <time>{{ post.date | date: "%b %Y" }}</time>
-        <div><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></div>
+        <div><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title | remove: " - Book Notes" }}</a>{% if post.book_author %}<span>{{ post.book_author }}</span>{% endif %}</div>
       </div>
     {% endif %}
   {% endfor %}

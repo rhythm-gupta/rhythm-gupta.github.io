@@ -67,7 +67,9 @@ title: Home
 <div class="row">
   <div class="main">
     <h2 class="sec">§{% if site.show_sidequests %}3{% else %}2{% endif %} &nbsp;Book notes</h2>
-    {% include shelf.html %}
+    {% include shelf.html limit=13 %}
+    {% assign nbooks = 0 %}{% for s in site.data.bookshelf %}{% assign nbooks = nbooks | plus: s.books.size %}{% endfor %}
+    <a class="more" href="/book-notes">The whole shelf: {{ nbooks }} books, {{ site.categories.booknotes | size }} with notes &rarr;</a>
   </div>
   <aside class="side">
     <p><b>Notes in the margin.</b> Whenever I read any book, I take notes to make sure I don't miss or forget its key learnings. <a href="/book-notes">All book notes &rarr;</a></p>

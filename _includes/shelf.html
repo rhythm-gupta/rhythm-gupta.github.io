@@ -1,10 +1,25 @@
+{%- comment -%}
+  The bookshelf, from _data/bookshelf.yml.
+  Default: every book, grouped into labelled shelves.
+  With limit=N (home page): one shelf of the N most recent books that have notes.
+{%- endcomment -%}
+{%- if include.limit -%}
+{%- assign all = "" | split: "" -%}
+{%- for s in site.data.bookshelf -%}{%- assign all = all | concat: s.books -%}{%- endfor -%}
+{%- assign noted = all | where_exp: "b", "b.notes" | sort: "notes" | reverse -%}
 <div class="shelf">
-{%- assign heights = "190,150,200,210,170,180,160" | split: "," -%}
-{%- assign tints = "10,0,4,14,22,0,28" | split: "," -%}
-{%- assign i = 0 -%}
-{%- for post in site.posts reversed -%}{%- if post.categories contains "booknotes" -%}
-{%- assign k = i | modulo: 7 -%}
-  <a style="--h:{{ heights[k] }}px;--t:{{ tints[k] }}%" href="{{ post.url }}" title="{{ post.title | strip | escape }}">{{ post.title | split: "- " | first | strip }}</a>
-{%- assign i = i | plus: 1 -%}
-{%- endif -%}{%- endfor -%}
+{%- for b in noted limit: include.limit -%}{%- include spine.html book=b i=forloop.index0 -%}{%- endfor %}
 </div>
+{%- else -%}
+<div class="shelves">
+{%- for s in site.data.bookshelf %}
+  <section>
+    <h2 class="shelf-label">{{ s.shelf }} <span>{{ s.books | size }}</span></h2>
+    <div class="shelf">
+    {%- for b in s.books -%}{%- include spine.html book=b i=forloop.index0 -%}{%- endfor %}
+    </div>
+  </section>
+{%- endfor %}
+  <p class="shelf-key"><i></i> A ribbon marks a book I took notes on. Click it to read them.</p>
+</div>
+{%- endif -%}

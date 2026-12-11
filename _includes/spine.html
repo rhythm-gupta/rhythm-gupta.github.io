@@ -1,0 +1,18 @@
+{%- comment -%} One book spine. Linked (with a ribbon) when the book has notes. Colours come from _data/bookshelf.yml. {%- endcomment -%}
+{%- assign b = include.book -%}
+{%- assign heights = "232,206,244,218,256,212,238" | split: "," -%}
+{%- assign len = b.title | size -%}
+{%- assign k = len | plus: include.i | modulo: 7 -%}
+{%- assign w = len | modulo: 4 | times: 3 | plus: 38 -%}
+{%- assign h = heights[k] | plus: 0 -%}
+{%- comment -%} Make the spine tall enough for its title: one line up to 24 characters, two lines beyond. {%- endcomment -%}
+{%- if len > 24 -%}{%- assign w = 54 -%}{%- assign need = len | times: 46 | divided_by: 10 | plus: 100 -%}
+{%- else -%}{%- assign need = len | times: 8 | plus: 78 -%}{%- endif -%}
+{%- if need > h -%}{%- assign h = need -%}{%- endif -%}
+{%- assign who = b.author | split: " & " | first | split: ", " | first | split: " " | last -%}
+{%- capture style -%}--bg:{{ b.bg }};--fg:{{ b.ink }};--h:{{ h }}px;--w:{{ w }}px{%- endcapture -%}
+{%- if b.notes %}
+<a class="spine f-{{ b.font }} has-notes" style="{{ style }}" href="{{ b.notes }}" title="{{ b.title | escape }} by {{ b.author | escape }}: read my notes"><b>{{ b.title | escape }}</b><i>{{ who | escape }}</i></a>
+{%- else %}
+<span class="spine f-{{ b.font }}" style="{{ style }}" title="{{ b.title | escape }} by {{ b.author | escape }}"><b>{{ b.title | escape }}</b><i>{{ who | escape }}</i></span>
+{%- endif -%}

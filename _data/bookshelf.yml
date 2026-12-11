@@ -1,0 +1,82 @@
+# The bookshelf: every book I've read, grouped into shelves.
+# notes: URL of the notes page, if there is one (the spine then links to it and gets a ribbon).
+# bg / ink: spine and lettering colour, taken from the book's cover. font: serif | sans | heavy | hand | mono.
+
+- shelf: "Startups & strategy"
+  books:
+    - { title: "Blitzscaling", author: "Reid Hoffman", bg: "#ebe8e1", ink: "#1a1a1a", font: hand, notes: /booknotes/2021/02/16/blitzscaling-reid-hoffman-book-notes.html }
+    - { title: "Working Backwards", author: "Colin Bryar & Bill Carr", bg: "#17365f", ink: "#ffffff", font: sans, notes: /booknotes/2021/05/21/working-backwards-amazon-book-notes.html }
+    - { title: "No Rules Rules", author: "Reed Hastings & Erin Meyer", bg: "#f5140f", ink: "#ffffff", font: heavy, notes: /booknotes/2020/10/24/no-rules-rules-netflix-book-notes.html }
+    - { title: "Trillion Dollar Coach", author: "Schmidt, Rosenberg & Eagle", bg: "#0f7fc9", ink: "#ffffff", font: serif, notes: /booknotes/2020/05/14/trillion-dollar-coach-bill-campbell-book-notes.html }
+    - { title: "Let's Build a Company", author: "Harpreet Grover & Vibhore Goyal", bg: "#e3262d", ink: "#ffffff", font: heavy, notes: /booknotes/2021/01/28/lets-build-a-company-book-notes.html }
+    - { title: "Million Dollar Weekend", author: "Noah Kagan", bg: "#2bd24a", ink: "#0d2b12", font: heavy }
+    - { title: "Life at the Speed of Play", author: "Mark Pincus", bg: "#f4f1ea", ink: "#1c1c1c", font: sans, notes: /booknotes/2026/12/11/life-at-the-speed-of-play-mark-pincus-book-notes.html }
+    - { title: "Bluefishing", author: "Steve Sims", bg: "#a6d0f5", ink: "#0b2a6b", font: serif, notes: /booknotes/2021/03/07/bluefishing-steve-sims-book-notes.html }
+- shelf: "Product, marketing & persuasion"
+  books:
+    - { title: "Inspired", author: "Marty Cagan", bg: "#ffffff", ink: "#8a6500", font: sans, notes: /booknotes/2021/02/17/inspired-marty-cagan-book-notes.html }
+    - { title: "The Mom Test", author: "Rob Fitzpatrick", bg: "#e8246e", ink: "#ffffff", font: heavy, notes: /booknotes/2020/07/16/the-mom-test-product-management.html }
+    - { title: "Obviously Awesome", author: "April Dunford", bg: "#f96a1f", ink: "#2b1405", font: heavy, notes: /booknotes/2020/08/08/april-dunford-book-summary-obviously-awesome.html }
+    - { title: "Secret Sauce", author: "Austen Allred & Vin Clancy", bg: "#c0392b", ink: "#ffffff", font: heavy, notes: /booknotes/2021/02/27/secret-sauce-growth-hacking-book-notes.html }
+    - { title: "$100M Offers", author: "Alex Hormozi", bg: "#57259b", ink: "#ffffff", font: heavy, notes: /booknotes/2022/07/09/100m-offers-alex-hormozi-book-notes.html }
+    - { title: "Hello, My Name Is Awesome", author: "Alexandra Watkins", bg: "#d8232a", ink: "#ffffff", font: hand, notes: /booknotes/2022/01/09/hello-my-name-is-awesome-book-notes.html }
+    - { title: "The Boron Letters", author: "Gary C. Halbert", bg: "#0d0d0d", ink: "#ffffff", font: serif, notes: /booknotes/2022/07/25/the-boron-letters-gary-halbert-book-notes.html }
+    - { title: "Hooked", author: "Nir Eyal", bg: "#f2e83b", ink: "#1a1a1a", font: sans }
+    - { title: "Are Your Lights On?", author: "Gause & Weinberg", bg: "#fbe14f", ink: "#1a1a1a", font: serif, notes: /booknotes/2020/12/09/are-your-lights-on-book-notes.html }
+    - { title: "Never Split the Difference", author: "Chris Voss", bg: "#e2262b", ink: "#ffffff", font: heavy, notes: /booknotes/2020/09/11/never-split-the-difference-negotiation.html }
+    - { title: "Wait, How Do I Write This Email?", author: "Danny Rubin", bg: "#2a7de1", ink: "#ffffff", font: mono, notes: /booknotes/2021/07/05/wait-how-do-i-write-this-email-book-notes.html }
+    - { title: "The Power of Moments", author: "Chip & Dan Heath", bg: "#2a9fe6", ink: "#151515", font: sans, notes: /booknotes/2020/09/11/the-power-of-moments-heath-book-notes.html }
+- shelf: "Company stories"
+  books:
+    - { title: "Super Pumped", author: "Mike Isaac", bg: "#c1121f", ink: "#0d0d0d", font: sans, notes: /booknotes/2022/03/22/super-pumped-uber-mike-isaac-book-notes.html }
+    - { title: "No Filter", author: "Sarah Frier", bg: "#0d0d0d", ink: "#ff4f8b", font: hand, notes: /booknotes/2020/04/25/no-filter-instagram-sarah-frier-book-notes.html }
+    - { title: "Billion Dollar Loser", author: "Reeves Wiedeman", bg: "#2f3a8f", ink: "#ffffff", font: heavy, notes: /booknotes/2020/11/09/billion-dollar-loser-wework-book-notes.html }
+    - { title: "The Ride of a Lifetime", author: "Robert Iger", bg: "#2a2a2a", ink: "#d9b45a", font: sans, notes: /booknotes/2020/08/14/ride-of-lifetime-disney-bob-iger.html }
+    - { title: "A Bank for the Buck", author: "Tamal Bandyopadhyay", bg: "#1d4f91", ink: "#ffffff", font: serif, notes: /booknotes/2021/02/14/a-bank-for-the-buck-hdfc-bank-book-notes.html }
+    - { title: "Flash Boys", author: "Michael Lewis", bg: "#8f1010", ink: "#f2e6c8", font: serif, notes: /booknotes/2020/08/08/flash-boys-michael-lewis-book-notes.html }
+    - { title: "Red Notice", author: "Bill Browder", bg: "#3a3a34", ink: "#ff5a4d", font: heavy, notes: /booknotes/2020/12/25/red-notice-bill-browder-book-notes.html }
+    - { title: "Chaos Monkeys", author: "Antonio García Martínez", bg: "#0d0d0d", ink: "#ffffff", font: serif }
+    - { title: "The Making of Prince of Persia", author: "Jordan Mechner", bg: "#2740a8", ink: "#ffffff", font: mono, notes: /booknotes/2021/08/09/the-making-of-prince-of-persia-book-notes.html }
+    - { title: "Legal Confidential", author: "Ranjeev C. Dubey", bg: "#1f1f1f", ink: "#ffffff", font: heavy, notes: /booknotes/2021/05/26/legal-confidential-book-notes.html }
+- shelf: "Money & investing"
+  books:
+    - { title: "One Up on Wall Street", author: "Peter Lynch", bg: "#0b3d2e", ink: "#e9c46a", font: serif, notes: /booknotes/2020/06/23/one-up-on-wall-street-peter-lynch-book-notes.html }
+    - { title: "The Psychology of Money", author: "Morgan Housel", bg: "#ffffff", ink: "#1c1c1c", font: serif, notes: /booknotes/2020/09/28/the-psychology-of-money-morgan-housel-book-notes.html }
+    - { title: "Let's Talk Money", author: "Monika Halan", bg: "#d12a2f", ink: "#ffffff", font: heavy, notes: /booknotes/2021/01/18/lets-talk-money-monika-halan-book-notes.html }
+    - { title: "How to Get Rich", author: "Felix Dennis", bg: "#ffffff", ink: "#c8102e", font: heavy, notes: /booknotes/2021/01/15/how-to-get-rich-felix-dennis-book-notes.html }
+    - { title: "The Almanack of Naval Ravikant", author: "Eric Jorgenson", bg: "#fbfbfb", ink: "#111111", font: sans, notes: /booknotes/2020/12/03/almanack-of-naval-ravikant-book-notes.html }
+    - { title: "Running Money", author: "Andy Kessler", bg: "#e0312b", ink: "#ffffff", font: heavy }
+    - { title: "The Emotionally Intelligent Investor", author: "Ravee Mehta", bg: "#24527a", ink: "#ffffff", font: sans }
+- shelf: "Mind, habits & meaning"
+  books:
+    - { title: "Atomic Habits", author: "James Clear", bg: "#e9e6df", ink: "#7a5c12", font: sans, notes: /booknotes/2021/07/01/atomic-habits-james-clear-book-notes.html }
+    - { title: "Indistractable", author: "Nir Eyal", bg: "#fde51f", ink: "#1a1a1a", font: sans, notes: /booknotes/2020/09/27/indistractable-nir-eyal-book-notes.html }
+    - { title: "Smarter Faster Better", author: "Charles Duhigg", bg: "#232323", ink: "#4aa3df", font: sans, notes: /booknotes/2021/06/03/smarter-faster-better-charles-duhigg-book-notes.html }
+    - { title: "Can't Hurt Me", author: "David Goggins", bg: "#0d0d0d", ink: "#c9952c", font: heavy, notes: /booknotes/2021/04/01/cant-hurt-me-david-goggins-book-notes.html }
+    - { title: "The Code of the Extraordinary Mind", author: "Vishen Lakhiani", bg: "#ffffff", ink: "#111111", font: heavy, notes: /booknotes/2020/09/03/code-extraordinary-mind-vishen.html }
+    - { title: "Man's Search for Meaning", author: "Viktor E. Frankl", bg: "#f6b38a", ink: "#3d2c5a", font: serif, notes: /booknotes/2024/01/31/mans-search-for-meaning-viktor-frankl-book-notes.html }
+    - { title: "Reasons to Stay Alive", author: "Matt Haig", bg: "#9fe3e6", ink: "#1d4e57", font: serif, notes: /booknotes/2021/01/06/reasons-to-stay-alive-matt-haig-book-notes.html }
+    - { title: "The Comfort Book", author: "Matt Haig", bg: "#6fcbe6", ink: "#12404f", font: serif, notes: /booknotes/2021/07/23/the-comfort-book-matt-haig-book-notes.html }
+    - { title: "Wanting", author: "Luke Burgis", bg: "#12e0c8", ink: "#0b3f3a", font: sans, notes: /booknotes/2021/08/15/wanting-luke-burgis-book-notes.html }
+    - { title: "Steal Like an Artist", author: "Austin Kleon", bg: "#0d0d0d", ink: "#ffffff", font: hand, notes: /booknotes/2021/08/15/steal-like-an-artist-austin-kleon-book-notes.html }
+    - { title: "The Great Indian Diet", author: "Shilpa Shetty Kundra & Luke Coutinho", bg: "#2e8b57", ink: "#ffffff", font: sans, notes: /booknotes/2021/02/21/the-great-indian-diet-book-notes.html }
+- shelf: "Lives & history"
+  books:
+    - { title: "Surely You're Joking, Mr. Feynman!", author: "Richard P. Feynman", bg: "#5b4a48", ink: "#ffffff", font: serif, notes: /booknotes/2020/07/14/book-notes-surely-you-re-joking-feynman.html }
+    - { title: "Becoming", author: "Michelle Obama", bg: "#b9cfd0", ink: "#16324a", font: sans, notes: /booknotes/2020/06/26/becoming-michelle-obama-book-notes.html }
+    - { title: "A Million Miles in a Thousand Years", author: "Donald Miller", bg: "#e6b40f", ink: "#3a2a12", font: sans, notes: /booknotes/2021/08/07/a-million-miles-in-a-thousand-years-donald-miller-book-notes.html }
+    - { title: "What I Talk About When I Talk About Running", author: "Haruki Murakami", bg: "#e6e383", ink: "#b8391f", font: sans, notes: /booknotes/2021/03/11/what-i-talk-about-when-i-talk-about-running-book-notes.html }
+    - { title: "The Ocean of Churn", author: "Sanjeev Sanyal", bg: "#ffffff", ink: "#17607a", font: serif, notes: /booknotes/2020/10/14/ocean-of-churn-sanjeev-sanyal.html }
+    - { title: "The Illustrated Longitude", author: "Dava Sobel", bg: "#1c2b4a", ink: "#e9c46a", font: serif }
+- shelf: "Fiction"
+  books:
+    - { title: "The Da Vinci Code", author: "Dan Brown", bg: "#9a0f0f", ink: "#f5cf2e", font: heavy }
+    - { title: "Ghachar Ghochar", author: "Vivek Shanbhag", bg: "#0d0d0d", ink: "#ffffff", font: heavy }
+    - { title: "To Kill a Mockingbird", author: "Harper Lee", bg: "#1a1a14", ink: "#e8dcae", font: hand }
+    - { title: "Killing Floor", author: "Lee Child", bg: "#2a0f0a", ink: "#f0e6d8", font: heavy }
+    - { title: "The Remains of the Day", author: "Kazuo Ishiguro", bg: "#2a1208", ink: "#f6e3c5", font: serif }
+    - { title: "The Midnight Library", author: "Matt Haig", bg: "#22263f", ink: "#f1e9c9", font: hand }
+    - { title: "Siddhartha", author: "Hermann Hesse", bg: "#111111", ink: "#d8d8d8", font: serif }
+    - { title: "The Hitchhiker's Guide to the Galaxy", author: "Douglas Adams", bg: "#1f3f3f", ink: "#ffe16b", font: sans }
+    - { title: "Johnny Gone Down", author: "Karan Bajaj", bg: "#e6e4cf", ink: "#2a2a2a", font: serif }
+    - { title: "The Fountainhead", author: "Ayn Rand", bg: "#6b3b38", ink: "#f0e2c4", font: heavy }

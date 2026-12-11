@@ -75,7 +75,7 @@ The site uses a custom "lab notebook" design (Dec 2026): serif text in a narrow 
 "Field notes" palette, defined as CSS custom properties (`--paper`, `--ink`, `--soft`, `--rule`, `--accent`) at the top of `style.scss`:
 - Dark: paper `#131812`, ink `#dfe6d2`, accent `#8fd08a`
 - Light: paper `#f2f1e3`, ink `#232c1e`, accent `#2c6a3a`
-- Mode follows the system; dark when the system states no preference. The header button overrides it (`html[data-mode]`, stored in `localStorage`).
+- Light is the default for everyone, regardless of system setting. The header button switches to dark (`html[data-mode]`, stored in `localStorage`).
 - Never hard-code colours or inline styles in pages; use the variables so both modes work.
 
 ### Navigation
@@ -83,12 +83,14 @@ Hardcoded in `_layouts/default.html`: Writing (`/blog`), Work, Sidequests, Book 
 
 ### Layout building blocks
 - `.row` = main column (`.main`) + margin notes (`<aside class="side">`); stacks below 820px.
-- `.entry` post rows, `.quest` sidequest rows, `.board` bucket list tiles, `.shelf` book spines, `.prose` for Markdown content.
+- `.entry` post rows, `.quest` sidequest rows, `.board` bucket list tiles, `.shelf` / `.spine` book shelves and spines, `.prose` for Markdown content.
 
 ### Data-driven sections
 - Sidequests are currently HIDDEN. To show them, set `show_sidequests: true` in `_config.yml` and remove `published: false` from `sidequests.md`.
 - `_data/sidequests.yml`: the Sidequests log. Append new quests at the bottom; numbering and tallies are automatic (`_includes/quests.html`).
 - `_data/bucket_list.yml`: bucket list items; set `done: true` (and optional `url:`) to tick one off. Counts on the home page and `/bucket-list/` are computed.
+- `_data/bookshelf.yml`: the bookshelf on `/book-notes/` and the home page. Every book read, grouped into shelves, with its cover colours (`bg`, `ink`) and a `font` style (`serif | sans | heavy | hand | mono`). Add `notes: <post url>` to link a spine to its notes page (it then gets a ribbon); books without `notes` show as plain spines. Rendered by `_includes/shelf.html` and `_includes/spine.html`. Spine colours are the one allowed exception to the no-hard-coded-colours rule.
+- Book notes live in `booknotes/_posts/`; `book_author:` in the front matter shows under the title on `/book-notes/`.
 - Post front matter `blurb:` is the one-line excerpt shown on the home page and `/blog/`.
 
 ## Content Guidelines
